@@ -3,7 +3,7 @@
   "id": "rendercore",
   "version": "${version}",
   "name": "RenderCore",
-  "description": "A standalone Minecraft renderer optimization project focused on measured improvements to vanilla terrain rendering.",
+  "description": "A standalone Fabric client mod focused on measured improvements to vanilla terrain rendering.",
   "authors": ["Rohan"],
   "environment": "client",
   "entrypoints": {
@@ -13,7 +13,7 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.3",
+    "minecraft": "26.3",
     "java": ">=25",
     "fabric-api": "*"
   }
