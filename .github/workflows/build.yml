@@ -28,6 +28,14 @@ jobs:
       - name: Build mod
         run: gradle build
 
+      - name: Verify experimental mixin classes
+        run: |
+          JAR=$(find build/libs -maxdepth 1 -name 'rendercore-*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
+          test -n "$JAR"
+          jar tf "$JAR" | grep -F 'io/github/ahmadrohanmustafa/rendercore/mixin/LevelRendererAccessor.class'
+          jar tf "$JAR" | grep -F 'io/github/ahmadrohanmustafa/rendercore/mixin/LevelRendererForceMultiDrawMixin.class'
+          jar tf "$JAR" | grep -F 'rendercore.mixins.json'
+
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
