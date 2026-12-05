@@ -3,7 +3,8 @@
   "package": "io.github.ahmadrohanmustafa.rendercore.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "LevelRendererAccessor"
+    "LevelRendererAccessor",
+    "LevelRendererForceMultiDrawMixin"
   ],
   "injectors": {
     "defaultRequire": 1
