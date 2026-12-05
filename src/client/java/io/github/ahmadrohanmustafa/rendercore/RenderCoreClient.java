@@ -1,5 +1,6 @@
 package io.github.ahmadrohanmustafa.rendercore;
 
+import io.github.ahmadrohanmustafa.rendercore.mixin.LevelRendererAccessor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import org.slf4j.Logger;
@@ -18,12 +19,15 @@ public final class RenderCoreClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (!terrainDiagnosticsLogged && client.level != null) {
                 terrainDiagnosticsLogged = true;
+                boolean available = ((LevelRendererAccessor) client.levelRenderer)
+                        .rendercore$isMultiDrawIndirectAvailable();
+                boolean active = client.levelRenderer.isChunkRenderingUsingMultiDrawIndirect();
+
                 LOGGER.info("RenderCore diagnostic: Minecraft multiDrawIndirect setting = {}",
                         client.multiDrawIndirect);
+                LOGGER.info("RenderCore diagnostic: MultiDrawIndirect available = {}", available);
                 LOGGER.info("RenderCore diagnostic: active terrain renderer = {}",
-                        client.levelRenderer.isChunkRenderingUsingMultiDrawIndirect()
-                                ? "multidrawindirect"
-                                : "naive");
+                        active ? "multidrawindirect" : "naive");
             }
         });
     }
