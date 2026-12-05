@@ -1,11 +1,14 @@
 {
   "schemaVersion": 1,
   "id": "rendercore",
-  "version": "${version}",
+  "version": "0.1.1",
   "name": "RenderCore",
   "description": "A standalone Fabric client mod focused on measured improvements to vanilla terrain rendering.",
   "authors": ["Rohan"],
   "environment": "client",
+  "mixins": [
+    "rendercore.mixins.json"
+  ],
   "entrypoints": {
     "client": [
       "io.github.ahmadrohanmustafa.rendercore.RenderCoreClient"
