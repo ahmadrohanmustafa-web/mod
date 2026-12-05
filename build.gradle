@@ -13,10 +13,6 @@ base {
 loom {
     splitEnvironmentSourceSets()
 
-    mixin {
-        defaultRefmapName = "rendercore-refmap.json"
-    }
-
     mods {
         "rendercore" {
             sourceSet sourceSets.main
@@ -49,4 +45,8 @@ java {
         languageVersion = JavaLanguageVersion.of(25)
     }
     withSourcesJar()
+}
+// Include the split client source set in the distributable mod JAR.
+jar {
+    from sourceSets.client.output
 }
