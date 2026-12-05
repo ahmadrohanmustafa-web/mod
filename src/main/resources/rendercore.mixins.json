@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.github.ahmadrohanmustafa.rendercore.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "LevelRendererAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
